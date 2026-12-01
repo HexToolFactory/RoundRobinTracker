@@ -1,6 +1,6 @@
 -- Round Robin Tracker: counts chosen items looted by each group member, from the loot chat lines, until reset.
 local _, ns = ...
-local VERSION = "0.9.0"
+local VERSION = "0.10.0"
 
 local DB
 local ITEMS = ns and ns.ITEMS or {} -- [itemID] = English name, from Items.lua (QuestieDB data)
@@ -729,9 +729,15 @@ local function entryByKey(key)
 	end
 end
 
+-- Group chat only while the window is open (user 2026-12-01: "only report if the window is open but track
+-- always"); counting and the round number go on with the window closed, so opening it posts no backlog.
+local function chatAllowed()
+	return DB.shown and groupChannel() ~= nil
+end
+
 -- round N of an item is complete once everyone in the group who takes part has at least N
 checkRound = function(key)
-	if not DB.announce or not groupChannel() then
+	if not groupChannel() then
 		return
 	end
 	local entry = entryByKey(key)
@@ -751,6 +757,9 @@ checkRound = function(key)
 		return
 	end
 	DB.rounds[key] = low
+	if not DB.announce or not chatAllowed() then
+		return
+	end
 	local text = "Round Robin: " .. entryLabel(entry) .. " round " .. low .. " complete"
 	local parts = {}
 	for _, group in ipairs(leftOut(entry)) do
@@ -792,7 +801,7 @@ end
 
 -- someone loots while they already have more than the lowest member: out of turn
 checkBreak = function(who, entry, before)
-	if not DB.announce or not groupChannel() then
+	if not DB.announce or not chatAllowed() then
 		return
 	end
 	local low, owed, inGroup, size = lowest(entry, who)
@@ -817,7 +826,7 @@ local function onRollStart(rollID)
 	end
 	rememberSeen(link)
 	local entry = findTracked(link)
-	if not entry then
+	if not entry or not chatAllowed() then
 		return
 	end
 	scanCommission()

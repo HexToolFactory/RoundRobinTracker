@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.0
+- Group chat messages (turn line and table at roll start, "round N complete", "broke the round") only while the
+  window is open. Counting and round numbers go on with it closed; opening it posts no backlog.
+
 ## 0.9.0
 - Left out of the round: group members while offline (any item), and for Minion's, Invader's and Corruptor's
   Scourgestone those without the Argent Dawn Commission buff (after 60 s, so a trinket swap or reconnect does nothing).

@@ -28,6 +28,8 @@ Round Robin: [Righteous Orb] round 1 complete
 - When everyone has N of an item: "round N complete".
 - When someone loots an item while having more than the lowest member: "broke the round".
 
+Automatic messages only while the window is open; with it closed everything is still counted.
+
 WoW: Forever locks addon chat during combat. Messages wait and post as soon as it opens.
 
 ## Left out: offline, or no Argent Dawn Commission
